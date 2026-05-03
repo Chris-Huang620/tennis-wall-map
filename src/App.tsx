@@ -79,7 +79,11 @@ export default function App() {
       address: '',
       neighborhood: '',
       shortReview: '',
-      ratings: { bitter: 3, sweetness: 3, power: 3 },
+      ratings: { surface: 3, facilities: 3, vibe: 3 },
+      hasLights: false,
+      parking: 'free',
+      wallCount: 1,
+      isFree: true,
       photo: '',
       mapNumber: nextMapNumber,
     })

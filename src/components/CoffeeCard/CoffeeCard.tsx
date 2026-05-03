@@ -52,9 +52,9 @@ export default function CoffeeCard({ store, onClick }: Props) {
         </p>
 
         <div className="border-t border-ink border-opacity-10 pt-4 space-y-2">
-          <RatingBar label="Bitter" value={store.ratings.bitter} />
-          <RatingBar label="Sweet" value={store.ratings.sweetness} />
-          <RatingBar label="Power" value={store.ratings.power} />
+          <RatingBar label="Surface" value={store.ratings.surface} />
+          <RatingBar label="Facilit." value={store.ratings.facilities} />
+          <RatingBar label="Vibe" value={store.ratings.vibe} />
         </div>
       </div>
     </article>

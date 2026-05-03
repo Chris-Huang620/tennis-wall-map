@@ -26,11 +26,11 @@ export default function CardD({ store }: Props) {
     <div className="px-6 py-5">
       {/* big numerals as headline */}
       <div className="flex items-center justify-center gap-5 mb-2">
-        <BigDigit label="Bitter" value={store.ratings.bitter} />
+        <BigDigit label="Surface" value={store.ratings.surface} />
         <span className="font-display text-4xl text-sepia/30 leading-none">·</span>
-        <BigDigit label="Sweet" value={store.ratings.sweetness} />
+        <BigDigit label="Facilit." value={store.ratings.facilities} />
         <span className="font-display text-4xl text-sepia/30 leading-none">·</span>
-        <BigDigit label="Power" value={store.ratings.power} />
+        <BigDigit label="Vibe" value={store.ratings.vibe} />
       </div>
 
       {/* sticker — center */}

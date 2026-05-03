@@ -31,9 +31,9 @@ export default function CardB({ store }: Props) {
     <div className="px-5 py-5">
       {/* rating poster — top band */}
       <div className="space-y-2 mb-5">
-        <BarRow label="Bitter" value={store.ratings.bitter} />
-        <BarRow label="Sweet" value={store.ratings.sweetness} />
-        <BarRow label="Power" value={store.ratings.power} />
+        <BarRow label="Surface" value={store.ratings.surface} />
+        <BarRow label="Facilit." value={store.ratings.facilities} />
+        <BarRow label="Vibe" value={store.ratings.vibe} />
       </div>
 
       {/* sticker — center hero */}
