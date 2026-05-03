@@ -5,7 +5,11 @@
     "address": "600 E Meadow Dr, Palo Alto, CA 94306",
     "neighborhood": "Palo Alto",
     "shortReview": "The gem of the Peninsula. Tall, smooth concrete with mature trees for shade — ball comes back true and fast. Gets busy on weekends but weekday mornings are magical.",
-    "ratings": { "surface": 4, "facilities": 3, "vibe": 5 },
+    "ratings": {
+      "surface": 4,
+      "facilities": 3,
+      "vibe": 5
+    },
     "hasLights": false,
     "parking": "free",
     "wallCount": 1,
@@ -20,7 +24,11 @@
     "address": "1844 Cunningham Ave, San Jose, CA 95122",
     "neighborhood": "East San Jose",
     "shortReview": "The mural wall — you can't miss it. Surface is decent if you stay away from the seams. Best in late afternoon when the golden light hits the colors just right.",
-    "ratings": { "surface": 3, "facilities": 3, "vibe": 4 },
+    "ratings": {
+      "surface": 3,
+      "facilities": 3,
+      "vibe": 4
+    },
     "hasLights": false,
     "parking": "free",
     "wallCount": 1,
@@ -35,7 +43,11 @@
     "address": "1391 Dunford Way, Sunnyvale, CA 94087",
     "neighborhood": "Sunnyvale",
     "shortReview": "Two clean white walls in a quiet neighborhood park. One of the better bounces in the South Bay. Rarely crowded — a reliable backup when everywhere else is packed.",
-    "ratings": { "surface": 4, "facilities": 3, "vibe": 4 },
+    "ratings": {
+      "surface": 4,
+      "facilities": 3,
+      "vibe": 4
+    },
     "hasLights": false,
     "parking": "free",
     "wallCount": 2,
@@ -50,7 +62,11 @@
     "address": "Rengstorff Park, Mountain View, CA 94040",
     "neighborhood": "Mountain View",
     "shortReview": "A solid concrete wall that does the job. Nothing flashy — just you, the wall, and the Mountain View sun. The texture slows the ball down a bit, great for working on touch.",
-    "ratings": { "surface": 3, "facilities": 3, "vibe": 3 },
+    "ratings": {
+      "surface": 3,
+      "facilities": 3,
+      "vibe": 3
+    },
     "hasLights": false,
     "parking": "free",
     "wallCount": 1,
@@ -65,7 +81,11 @@
     "address": "3600 Thomas Rd, Santa Clara, CA 95054",
     "neighborhood": "Santa Clara",
     "shortReview": "The most wall panels in the South Bay — four of them, lit for evening play. The gym vibe isn't for everyone, but if you want reliable conditions and don't mind the crowd, this is your spot.",
-    "ratings": { "surface": 5, "facilities": 5, "vibe": 3 },
+    "ratings": {
+      "surface": 5,
+      "facilities": 5,
+      "vibe": 3
+    },
     "hasLights": true,
     "parking": "free",
     "wallCount": 4,
@@ -80,7 +100,11 @@
     "address": "Campbell, CA 95008",
     "neighborhood": "Campbell",
     "shortReview": "A proper tennis facility with a dedicated wall that's actually sized and lined right. Well-maintained courts, pleasant park surroundings. A bit of a drive from the Peninsula but worth it.",
-    "ratings": { "surface": 4, "facilities": 4, "vibe": 3 },
+    "ratings": {
+      "surface": 4,
+      "facilities": 4,
+      "vibe": 3
+    },
     "hasLights": false,
     "parking": "free",
     "wallCount": 2,
@@ -95,7 +119,11 @@
     "address": "South Bay, CA",
     "neighborhood": "South Bay",
     "shortReview": "Lights make this one special — rare in the South Bay. Ideal for after-work sessions when every other wall goes dark. Surface is good, facility is well-kept. Bring a friend.",
-    "ratings": { "surface": 4, "facilities": 4, "vibe": 3 },
+    "ratings": {
+      "surface": 4,
+      "facilities": 4,
+      "vibe": 3
+    },
     "hasLights": true,
     "parking": "free",
     "wallCount": 1,
@@ -110,7 +138,11 @@
     "address": "Backesto Park, San Jose, CA 95112",
     "neighborhood": "North San Jose",
     "shortReview": "Big open wall in an underrated park. Clean surface, court lines in good shape. Trees keep it shaded in the mornings. Plenty of room to run down those wide balls.",
-    "ratings": { "surface": 4, "facilities": 3, "vibe": 4 },
+    "ratings": {
+      "surface": 4,
+      "facilities": 3,
+      "vibe": 4
+    },
     "hasLights": false,
     "parking": "street",
     "wallCount": 1,

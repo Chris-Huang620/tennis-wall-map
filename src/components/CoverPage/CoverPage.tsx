@@ -2,20 +2,20 @@ export default function CoverPage() {
   return (
     <div className="h-full w-full relative overflow-hidden">
       <img
-        src="/Cover.png"
-        alt="Cold Brew Field Guide cover"
+        src="/tennis_cover_temp.png"
+        alt="South Bay Area Tennis Wall Map cover"
         className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="absolute bottom-8 right-8 -rotate-6 origin-bottom-right">
         <div className="bg-paper/95 border-2 border-ink px-5 py-3 shadow-card">
           <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-terracotta mb-1">
-            Not a Guidebook
+            Get better at tennis!
           </p>
           <p className="font-display text-3xl leading-none text-ink">
-            Mengxue's <span className="italic">very</span> personal
+            Let's start from
           </p>
           <p className="font-display text-3xl leading-none text-ink">
-            cold brew opinions.
+            hitting the wall.
           </p>
         </div>
       </div>

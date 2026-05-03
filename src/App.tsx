@@ -170,7 +170,7 @@ export default function App() {
           <div className="flex items-end justify-between mb-8">
             <div>
               <h2 className="font-display text-5xl font-bold text-ink mb-1 leading-none">Field Notes</h2>
-              <p className="font-mono text-xs text-sepia tracking-widest uppercase">— Ranked by Mushroom</p>
+              <p className="font-mono text-xs text-sepia tracking-widest uppercase">— South Bay Area</p>
             </div>
             {isAdmin && (
               <button
@@ -196,7 +196,7 @@ export default function App() {
 
         <section id="map-section" className="page-section px-6 py-16">
           <h2 className="font-display text-5xl font-bold text-ink mb-1 leading-none">The Map</h2>
-          <p className="font-mono text-xs text-sepia tracking-widest uppercase mb-6">— San Diego, CA</p>
+          <p className="font-mono text-xs text-sepia tracking-widest uppercase mb-6">— South Bay Area, CA</p>
           <p className="font-serif italic text-sm text-ink/60">View the full guide on desktop for the interactive regional maps.</p>
         </section>
       </div>
@@ -234,9 +234,9 @@ function FieldNotesPage({
   return (
     <div className="min-h-full w-full bg-paper bg-texture font-serif text-ink flex flex-col">
       {/* top banner */}
-      <div className="bg-[#4A2D1A] shrink-0 px-8 py-3 flex items-center justify-between">
+      <div className="bg-coffee shrink-0 px-8 py-3 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <span className="font-display text-xl font-bold text-paper leading-none tracking-wide">San Diego Cold Brew Map</span>
+          <span className="font-display text-xl font-bold text-paper leading-none tracking-wide">South Bay Area Tennis Wall Map</span>
         </div>
         {pageCount > 1 && (
           <span className="font-mono text-[9px] tracking-widest uppercase text-paper/70">
@@ -300,9 +300,9 @@ function RegionalMapPage({
   return (
     <div className="h-full w-full bg-paper bg-texture font-serif text-ink flex flex-col">
       {/* banner */}
-      <div className="bg-[#4A2D1A] shrink-0 px-8 py-3 flex items-center justify-between">
+      <div className="bg-coffee shrink-0 px-8 py-3 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <span className="font-display text-xl font-bold text-paper leading-none tracking-wide">San Diego Cold Brew Map</span>
+          <span className="font-display text-xl font-bold text-paper leading-none tracking-wide">South Bay Area Tennis Wall Map</span>
         </div>
         {SITE_CONFIG.googleMapsUrl && (
           <a href={SITE_CONFIG.googleMapsUrl} target="_blank" rel="noopener noreferrer"

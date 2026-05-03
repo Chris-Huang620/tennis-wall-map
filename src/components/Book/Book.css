@@ -6,22 +6,22 @@
 
 /* backdrop variants */
 .book--backdrop-dark {
-  background-color: #FFF9ED;
+  background-color: #0D1F1F;
 }
 
 .book--backdrop-desk {
-  /* darker wood-toned surface */
-  background-color: #8B6340;
+  /* dark forest green felt surface */
+  background-color: #1A3A2A;
   background-image:
-    radial-gradient(ellipse at 30% 20%, rgba(200, 160, 100, 0.25) 0%, rgba(0, 0, 0, 0) 55%),
-    radial-gradient(ellipse at 70% 80%, rgba(50, 30, 10, 0.35) 0%, rgba(0, 0, 0, 0) 50%),
-    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 4px);
+    radial-gradient(ellipse at 30% 20%, rgba(80, 160, 100, 0.15) 0%, rgba(0, 0, 0, 0) 55%),
+    radial-gradient(ellipse at 70% 80%, rgba(10, 30, 20, 0.35) 0%, rgba(0, 0, 0, 0) 50%),
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 4px);
 }
 
 .book--backdrop-cream {
-  /* pale parchment */
-  background-color: #E8DCC2;
-  background-image: radial-gradient(ellipse at center, rgba(58, 36, 21, 0.03) 0%, rgba(58, 36, 21, 0.10) 100%);
+  /* pale teal-cream parchment */
+  background-color: #D5E8DE;
+  background-image: radial-gradient(ellipse at center, rgba(13, 40, 40, 0.03) 0%, rgba(13, 40, 40, 0.10) 100%);
 }
 
 /* stage + magazine */
@@ -47,9 +47,9 @@
 
 .book--backdrop-cream .magazine {
   box-shadow:
-    0 30px 50px -18px rgba(58, 36, 21, 0.35),
-    0 10px 20px -10px rgba(58, 36, 21, 0.25);
-  outline: 1px solid rgba(58, 36, 21, 0.12);
+    0 30px 50px -18px rgba(13, 40, 40, 0.35),
+    0 10px 20px -10px rgba(13, 40, 40, 0.25);
+  outline: 1px solid rgba(13, 40, 40, 0.12);
 }
 
 .book-page {
@@ -76,7 +76,7 @@
 }
 
 .book-page__face--front {
-  background-color: #F5EBD6;
+  background-color: #EFE0BD;
 }
 
 .book-page__face--back {
@@ -118,11 +118,11 @@
   font-family: 'Courier Prime', 'Courier New', monospace;
   font-size: 0.65rem;
   letter-spacing: 0.25em;
-  color: #A67A4E;
+  color: #608A7A;
   pointer-events: none;
 }
 
-.book--backdrop-cream .book-indicator { color: #3A2415; opacity: 0.6; }
+.book--backdrop-cream .book-indicator { color: #0D2828; opacity: 0.6; }
 
 .book-hint {
   position: absolute;
@@ -132,7 +132,7 @@
   font-family: 'Courier Prime', 'Courier New', monospace;
   font-size: 0.65rem;
   letter-spacing: 0.25em;
-  color: #A67A4E;
+  color: #608A7A;
   text-transform: uppercase;
   pointer-events: none;
   opacity: 0.7;
@@ -140,7 +140,7 @@
 }
 .book-hint--prev { right: auto; left: 1.5rem; }
 
-.book--backdrop-cream .book-hint { color: #3A2415; }
+.book--backdrop-cream .book-hint { color: #0D2828; }
 
 @keyframes book-hint-pulse {
   0%, 100% { opacity: 0.5; }

@@ -36,25 +36,25 @@ function RadarChart({ surface, facilities, vibe }: { surface: number; facilities
       {/* concentric scale triangles */}
       {[1, 2, 3, 4].map(level => {
         const pts = `${pt(V.surface, level)} ${pt(V.facilities, level)} ${pt(V.vibe, level)}`
-        return <polygon key={level} points={pts} fill="none" stroke="#E8E0D5" strokeWidth="0.3" />
+        return <polygon key={level} points={pts} fill="none" stroke="#C0D8D0" strokeWidth="0.3" />
       })}
       {/* max outline */}
-      <polygon points={polyMax} fill="none" stroke="#C4956A" strokeWidth="0.5" strokeDasharray="1,1" opacity="0.6" />
+      <polygon points={polyMax} fill="none" stroke="#608A7A" strokeWidth="0.5" strokeDasharray="1,1" opacity="0.6" />
       {/* axes */}
-      <line x1={CENTER.x} y1={CENTER.y} x2={V.surface.x} y2={V.surface.y} stroke="#E8E0D5" strokeWidth="0.3" />
-      <line x1={CENTER.x} y1={CENTER.y} x2={V.facilities.x} y2={V.facilities.y} stroke="#E8E0D5" strokeWidth="0.3" />
-      <line x1={CENTER.x} y1={CENTER.y} x2={V.vibe.x} y2={V.vibe.y} stroke="#E8E0D5" strokeWidth="0.3" />
+      <line x1={CENTER.x} y1={CENTER.y} x2={V.surface.x} y2={V.surface.y} stroke="#C0D8D0" strokeWidth="0.3" />
+      <line x1={CENTER.x} y1={CENTER.y} x2={V.facilities.x} y2={V.facilities.y} stroke="#C0D8D0" strokeWidth="0.3" />
+      <line x1={CENTER.x} y1={CENTER.y} x2={V.vibe.x} y2={V.vibe.y} stroke="#C0D8D0" strokeWidth="0.3" />
       {/* value polygon */}
-      <polygon points={polyVal} fill="#8B4A42" fillOpacity="0.35" stroke="#8B4A42" strokeWidth="0.8" />
+      <polygon points={polyVal} fill="#2E8060" fillOpacity="0.35" stroke="#2E8060" strokeWidth="0.8" />
       {/* value dots */}
       {[pt(V.surface, surface), pt(V.facilities, facilities), pt(V.vibe, vibe)].map((p, i) => {
         const [x, y] = p.split(',')
-        return <circle key={i} cx={x} cy={y} r="1.2" fill="#8B4A42" />
+        return <circle key={i} cx={x} cy={y} r="1.2" fill="#2E8060" />
       })}
       {/* labels */}
-      <text x="50" y="7" textAnchor="middle" fontSize="5" fontFamily="monospace" letterSpacing="0.5" fill="#2C1810">SURFACE</text>
-      <text x="13" y="77" textAnchor="middle" fontSize="5" fontFamily="monospace" letterSpacing="0.5" fill="#2C1810">FACIL.</text>
-      <text x="87" y="77" textAnchor="middle" fontSize="5" fontFamily="monospace" letterSpacing="0.5" fill="#2C1810">VIBE</text>
+      <text x="50" y="7" textAnchor="middle" fontSize="5" fontFamily="monospace" letterSpacing="0.5" fill="#0D2828">SURFACE</text>
+      <text x="13" y="77" textAnchor="middle" fontSize="5" fontFamily="monospace" letterSpacing="0.5" fill="#0D2828">FACIL.</text>
+      <text x="87" y="77" textAnchor="middle" fontSize="5" fontFamily="monospace" letterSpacing="0.5" fill="#0D2828">VIBE</text>
     </svg>
   )
 }
