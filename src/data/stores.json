@@ -14,6 +14,8 @@
     "parking": "free",
     "wallCount": 1,
     "isFree": true,
+    "lat": 37.4208,
+    "lng": -122.1269,
     "photo": "/walls/mitchell_park.png",
     "mapNumber": 1,
     "region": "south_bay"
@@ -33,6 +35,8 @@
     "parking": "free",
     "wallCount": 1,
     "isFree": true,
+    "lat": 37.3377,
+    "lng": -121.8421,
     "photo": "/walls/lakewood_park_tennis_wall.png",
     "mapNumber": 2,
     "region": "south_bay"
@@ -52,6 +56,8 @@
     "parking": "free",
     "wallCount": 2,
     "isFree": true,
+    "lat": 37.3674,
+    "lng": -122.0254,
     "photo": "/walls/murdock_park.png",
     "mapNumber": 3,
     "region": "south_bay"
@@ -71,6 +77,8 @@
     "parking": "free",
     "wallCount": 1,
     "isFree": true,
+    "lat": 37.3969,
+    "lng": -122.0813,
     "photo": "/walls/mountain_view_tennis.png",
     "mapNumber": 4,
     "region": "south_bay"
@@ -90,6 +98,8 @@
     "parking": "free",
     "wallCount": 4,
     "isFree": true,
+    "lat": 37.3917,
+    "lng": -121.9699,
     "photo": "/walls/lifetime_activities_santa_clara.png",
     "mapNumber": 5,
     "region": "south_bay"
@@ -109,6 +119,8 @@
     "parking": "free",
     "wallCount": 2,
     "isFree": true,
+    "lat": 37.2875,
+    "lng": -121.9425,
     "photo": "/walls/campbell_tennis_centre.png",
     "mapNumber": 6,
     "region": "south_bay"
@@ -128,6 +140,8 @@
     "parking": "free",
     "wallCount": 1,
     "isFree": true,
+    "lat": 37.3328,
+    "lng": -121.98,
     "photo": "/walls/south_bay_area_tennis.png",
     "mapNumber": 7,
     "region": "south_bay"
@@ -147,6 +161,8 @@
     "parking": "street",
     "wallCount": 1,
     "isFree": true,
+    "lat": 37.3526,
+    "lng": -121.8828,
     "photo": "/walls/backesto_park.png",
     "mapNumber": 8,
     "region": "south_bay"

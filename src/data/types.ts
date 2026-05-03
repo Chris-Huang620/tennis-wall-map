@@ -15,7 +15,9 @@ export interface Store {
   isFree: boolean
   photo: string
   mapNumber: number
-  mapCoords?: { x: number; y: number }
+  lat?: number
+  lng?: number
+  mapCoords?: { x: number; y: number }  // manual override; takes precedence over lat/lng
   isChain?: boolean
   region?: string
 }
