@@ -7,7 +7,7 @@ const config: Config = {
       colors: {
         paper:      '#EFE0BD',  // parchment cream
         ink:        '#0D2828',  // very dark teal (replaces dark brown)
-        coffee:     '#0E3E4A',  // dark teal-blue for banners (replaces medium brown)
+        banner:     '#0E3E4A',  // dark teal-blue for banners
         terracotta: '#2E8060',  // medium green accent (replaces orange-red)
         sepia:      '#608A7A',  // muted teal-green (replaces warm tan)
         moss:       '#386A48',  // forest green

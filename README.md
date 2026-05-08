@@ -1,25 +1,21 @@
-# Cold Brew Field Guide
+# Bay Area Tennis Wall Map
 
-A personal, editorial map of San Diego cold brew — styled like a vintage Japanese tourism pamphlet crossed with an indie zine.
+A personal, editorial guide to the best tennis walls in the South Bay Area — styled like a vintage Japanese tourism pamphlet crossed with an indie zine.
 
-Not a tech product. Not a delivery app. Just a friend who takes coffee very seriously made you a guide.
-
-![Cover spread](docs/screenshots/01-cover.png)
-![Card spread](docs/screenshots/02-card.png)
-![Map view](docs/screenshots/03-map.png)
+Not a tech product. Not a directory. Just a friend who hits a lot of walls made you a guide.
 
 ---
 
 ## Make Your Own
 
-This project is open-source and built to be forked. Want to map the best ramen in Tokyo? The dive bars of New Orleans? The bookstores of Lisbon? Fork the repo, swap in your own data, deploy. **No accounts, no databases, no API keys.**
+This project is forkable. Want to map the best tennis walls in your city? Public courts in Brooklyn? Pickleball spots in Austin? Fork the repo, swap in your own data, deploy. **No accounts, no databases, no API keys.**
 
 ### Quick Start
 
 ```bash
 # 1. Clone (or fork on GitHub first, then clone your fork)
-git clone https://github.com/YOUR-USERNAME/cold-brew-map.git
-cd cold-brew-map
+git clone https://github.com/YOUR-USERNAME/tennis-wall-map.git
+cd tennis-wall-map
 
 # 2. Install
 npm install
@@ -46,7 +42,7 @@ npm run dev                          Read-only static site
 Edit cards / upload photos           No backend, no database
 ↓                                    ↓
 src/data/stores.json                 What you committed = what they see
-public/photos/*.jpg
+public/walls/*.png
 ↓
 git commit && git push
 ↓
@@ -57,9 +53,9 @@ Vercel auto-deploys
 
 `?admin=true` only works when you run `npm run dev` locally. The production build literally does not contain admin code (tree-shaken via `import.meta.env.DEV`). This means:
 
-- ✅ No password to leak, no auth provider to configure
-- ✅ Your deployed site has zero attack surface for editing
-- ✅ Forkers get the same workflow with zero setup
+- No password to leak, no auth provider to configure
+- The deployed site has zero attack surface for editing
+- Forkers get the same workflow with zero setup
 
 The trade-off: you can't edit from a phone browser. You edit on your computer, commit, push.
 
@@ -70,30 +66,39 @@ The trade-off: you can't edit from a phone browser. You edit on your computer, c
 ```
 src/
 ├── components/
-│   ├── Book/            # Magazine page-flip container
+│   ├── Book/            # Magazine page-flip container (desktop)
 │   ├── CoverPage/       # Title spread
-│   ├── CardVariants/    # Coffee card layouts
+│   ├── CardVariants/    # Wall card layouts (A/B/C/D — A is in use)
 │   ├── AdminPanel/      # Edit modal (dev-only)
 │   └── Demo/            # ?demo=true preview mode
 ├── data/
-│   ├── stores.json      # ← Your content lives here
+│   ├── stores.json      # ← Your wall data lives here
 │   ├── stores.ts        # Loads from stores.json
 │   ├── storage.ts       # localStorage + dev-server sync
-│   ├── config.ts        # Site title, subtitle, etc.
+│   ├── config.ts        # Google Maps link + map bounding box
 │   └── types.ts         # Store interface
 └── styles/
     └── globals.css
+
+public/
+├── tennis_cover_temp.png       # Cover image
+├── south_bay_map_stylized.png  # The illustrated map
+└── walls/                      # Wall photos referenced by stores.json
 ```
 
 ## Customizing
 
 | Want to change…       | Edit                                  |
 |-----------------------|---------------------------------------|
-| Site title / subtitle | `src/data/config.ts`                  |
+| Browser tab title     | `index.html`                          |
+| Google Maps link      | `src/data/config.ts`                  |
+| Map bounding box      | `src/data/config.ts` (`MAP_BOUNDS`)   |
 | Color palette         | `tailwind.config.ts`                  |
 | Fonts                 | `index.html` + `tailwind.config.ts`   |
-| Demo data             | `src/data/stores.json`                |
-| Card layouts          | `src/components/CardVariants/`        |
+| Wall data             | `src/data/stores.json`                |
+| Card layout           | `src/components/CardVariants/CardA.tsx` |
+| Cover image           | `public/tennis_cover_temp.png` + `src/components/CoverPage/CoverPage.tsx` |
+| Map image             | `public/south_bay_map_stylized.png` + `src/App.tsx` |
 
 The design system is documented in [`CLAUDE.md`](./CLAUDE.md).
 
@@ -120,4 +125,4 @@ MIT — see [LICENSE](./LICENSE). Fork it, remix it, make it yours.
 
 ## Credits
 
-Original guide by [Mushroom](https://github.com/mengxuebi). Visual inspiration from the Hirosaki Apple Pie Guide Map and a deep love of paper zines.
+Forked from [Mushroom's Cold Brew Field Guide](https://github.com/mengxuebi) by [@MengxueBi](https://github.com/mengxuebi). Tennis wall edition by [@ChrisHuang](https://x.com/ChrisHuang).

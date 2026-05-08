@@ -218,7 +218,7 @@ function FieldNotesPage({
   return (
     <div className="min-h-full w-full bg-paper bg-texture font-serif text-ink flex flex-col">
       {/* top banner */}
-      <div className="bg-coffee shrink-0 px-8 py-3 flex items-center justify-between">
+      <div className="bg-banner shrink-0 px-8 py-3 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <span className="font-display text-xl font-bold text-paper leading-none tracking-wide">South Bay Area Tennis Wall Map</span>
         </div>
@@ -287,7 +287,7 @@ function MapPage({
   return (
     <div className="h-full w-full bg-paper bg-texture font-serif text-ink flex flex-col">
       {/* banner */}
-      <div className="bg-coffee shrink-0 px-8 py-3 flex items-center justify-between">
+      <div className="bg-banner shrink-0 px-8 py-3 flex items-center justify-between">
         <span className="font-display text-xl font-bold text-paper leading-none tracking-wide">South Bay Area Tennis Wall Map</span>
         {SITE_CONFIG.googleMapsUrl && (
           <a href={SITE_CONFIG.googleMapsUrl} target="_blank" rel="noopener noreferrer"
