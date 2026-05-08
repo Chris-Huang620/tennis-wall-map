@@ -165,7 +165,7 @@ export default function AdminPanel({ store, isNew, onSave, onDelete, onClose, on
                 <Label.Root className="font-mono text-[10px] tracking-widest uppercase text-sepia block">
                   Ratings
                 </Label.Root>
-                {(['bitter', 'sweetness', 'power'] as const).map(key => (
+                {(['surface', 'facilities', 'vibe'] as const).map(key => (
                   <div key={key} className="flex items-center gap-4">
                     <span className="font-mono text-[10px] tracking-widest uppercase text-ink w-20 capitalize shrink-0">
                       {key}
@@ -186,71 +186,81 @@ export default function AdminPanel({ store, isNew, onSave, onDelete, onClose, on
                 ))}
               </div>
 
-              {/* map number + chain toggle + region + pin placement */}
-              <div className="flex items-end justify-between gap-4">
-                <div className="flex items-end gap-4 flex-wrap">
-                  <Field label="Map Number">
-                    <input
-                      type="number" min={1}
-                      className="w-20 bg-ink/5 border border-ink/10 focus:border-terracotta rounded-sm px-3 py-2 font-mono text-sm text-ink outline-none"
-                      value={draft.mapNumber}
-                      onChange={e => setDraft(d => ({ ...d, mapNumber: Number(e.target.value) }))}
-                    />
-                  </Field>
-                  <label className="flex items-center gap-2 pb-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      className="accent-terracotta w-4 h-4"
-                      checked={!!draft.isChain}
-                      onChange={e => setDraft(d => ({ ...d, isChain: e.target.checked || undefined }))}
-                    />
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-sepia">Chain</span>
-                  </label>
-                  <div className="flex items-center gap-2 pb-2">
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-sepia">Region</span>
-                    {(['north', 'south', undefined] as const).map(r => (
-                      <label key={String(r)} className="flex items-center gap-1 cursor-pointer">
-                        <input
-                          type="radio"
-                          className="accent-terracotta"
-                          checked={draft.region === r}
-                          onChange={() => setDraft(d => ({ ...d, region: r }))}
-                        />
-                        <span className="font-mono text-[10px] tracking-widest uppercase text-ink capitalize">
-                          {r ?? 'none'}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
+              {/* map number + wall count */}
+              <div className="flex items-end gap-4">
+                <Field label="Map Number">
+                  <input
+                    type="number" min={1}
+                    className="w-20 bg-ink/5 border border-ink/10 focus:border-terracotta rounded-sm px-3 py-2 font-mono text-sm text-ink outline-none"
+                    value={draft.mapNumber}
+                    onChange={e => setDraft(d => ({ ...d, mapNumber: Number(e.target.value) }))}
+                  />
+                </Field>
+                <Field label="# Walls">
+                  <input
+                    type="number" min={1}
+                    className="w-20 bg-ink/5 border border-ink/10 focus:border-terracotta rounded-sm px-3 py-2 font-mono text-sm text-ink outline-none"
+                    value={draft.wallCount}
+                    onChange={e => setDraft(d => ({ ...d, wallCount: Number(e.target.value) }))}
+                  />
+                </Field>
+              </div>
+
+              {/* lights + parking */}
+              <div className="flex items-end gap-6 flex-wrap">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="accent-terracotta w-4 h-4"
+                    checked={!!draft.hasLights}
+                    onChange={e => setDraft(d => ({ ...d, hasLights: e.target.checked }))}
+                  />
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-sepia">Lights</span>
+                </label>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-sepia">Parking</span>
+                  {(['free', 'paid', 'street', 'none'] as const).map(p => (
+                    <label key={p} className="flex items-center gap-1 cursor-pointer">
+                      <input
+                        type="radio"
+                        className="accent-terracotta"
+                        checked={draft.parking === p}
+                        onChange={() => setDraft(d => ({ ...d, parking: p }))}
+                      />
+                      <span className="font-mono text-[10px] tracking-widest uppercase text-ink">{p}</span>
+                    </label>
+                  ))}
                 </div>
-                {onPlaceOnMap && !isNew && (
-                  <div className="flex gap-2">
+              </div>
+
+              {/* pin placement */}
+              {onPlaceOnMap && !isNew && (
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => { onSave(draft); onPlaceOnMap(draft) }}
+                    className="font-mono text-[10px] tracking-widest uppercase border border-ink/60 text-ink px-3 py-2 hover:bg-paper flex items-center gap-1.5"
+                  >
+                    <MapPin size={12} />
+                    {draft.mapCoords ? 'Move Pin' : 'Place on Map'}
+                  </button>
+                  {draft.mapCoords && onClearPin && (
                     <button
                       type="button"
-                      onClick={() => { onSave(draft); onPlaceOnMap(draft) }}
-                      className="font-mono text-[10px] tracking-widest uppercase border border-ink/60 text-ink px-3 py-2 hover:bg-paper flex items-center gap-1.5"
+                      onClick={() => {
+                        if (confirm('Remove this pin from the map?')) {
+                          onClearPin(draft.id)
+                          setDraft(d => { const { mapCoords: _, ...rest } = d; return rest })
+                        }
+                      }}
+                      className="font-mono text-[10px] tracking-widest uppercase border border-terracotta/60 text-terracotta px-3 py-2 hover:bg-terracotta hover:text-paper transition-colors flex items-center gap-1.5"
                     >
-                      <MapPin size={12} />
-                      {draft.mapCoords ? 'Move Pin' : 'Place on Map'}
+                      <X size={12} />
+                      Clear Pin
                     </button>
-                    {draft.mapCoords && onClearPin && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (confirm('Remove this pin from the map?')) {
-                            onClearPin(draft.id)
-                            setDraft(d => { const { mapCoords: _, ...rest } = d; return rest })
-                          }
-                        }}
-                        className="font-mono text-[10px] tracking-widest uppercase border border-terracotta/60 text-terracotta px-3 py-2 hover:bg-terracotta hover:text-paper transition-colors flex items-center gap-1.5"
-                      >
-                        <X size={12} />
-                        Clear Pin
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+              )}
               {onPlaceOnMap && isNew && (
                 <p className="font-mono text-[10px] text-sepia">Save first, then you can place the pin on the map.</p>
               )}

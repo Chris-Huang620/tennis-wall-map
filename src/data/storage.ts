@@ -1,7 +1,7 @@
 import type { Store } from './types'
 import { DEMO_STORES } from './stores'
 
-const KEY = 'coldbrewmap_stores'
+const KEY = 'tenniswallmap_walls'
 
 export function loadStores(_isAdmin = false): Store[] {
   const raw = localStorage.getItem(KEY)
@@ -36,12 +36,12 @@ export function saveStores(stores: Store[]): void {
 export function exportJSON(stores: Store[]): void {
   download(
     new Blob([JSON.stringify(stores, null, 2)], { type: 'application/json' }),
-    'coldbrewmap.json',
+    'tenniswallmap.json',
   )
 }
 
 export function exportCSV(stores: Store[]): void {
-  const header = ['Map Number', 'Name', 'Address', 'Neighborhood', 'Bitter', 'Sweet', 'Power', 'Review']
+  const header = ['Map Number', 'Name', 'Address', 'Neighborhood', 'Surface', 'Facilities', 'Vibe', 'Lights', 'Parking', 'Walls', 'Review']
   const rows = stores
     .slice()
     .sort((a, b) => a.mapNumber - b.mapNumber)
@@ -50,9 +50,12 @@ export function exportCSV(stores: Store[]): void {
       s.name,
       s.address,
       s.neighborhood,
-      s.ratings.bitter,
-      s.ratings.sweetness,
-      s.ratings.power,
+      s.ratings.surface,
+      s.ratings.facilities,
+      s.ratings.vibe,
+      s.hasLights ? 'yes' : 'no',
+      s.parking,
+      s.wallCount,
       s.shortReview,
     ])
   const csv = [header, ...rows]
@@ -61,7 +64,7 @@ export function exportCSV(stores: Store[]): void {
       return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str
     }).join(','))
     .join('\n')
-  download(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'coldbrewmap.csv')
+  download(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'tenniswallmap.csv')
 }
 
 function download(blob: Blob, filename: string): void {
